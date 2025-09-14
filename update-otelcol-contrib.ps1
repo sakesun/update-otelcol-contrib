@@ -7,6 +7,9 @@ try {
     Write-Host "Download from: $downloadUrl"
     Write-Host "Download to: $tempFileName"
     Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFileName -UseBasicParsing
+    if (-Not (Test-Path -Path "$PSScriptRoot\bin")) {
+        mkdir "$PSScriptRoot\bin"
+    }
     tar xvfz $tempFileName -C "$PSScriptRoot\bin"
 }
 finally {
